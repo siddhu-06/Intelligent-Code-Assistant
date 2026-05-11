@@ -1,0 +1,58 @@
+[
+  {
+    "pattern": "range(len())",
+    "bug": "Index-based loops are more error-prone and can lead to off-by-one mistakes or unnecessary indexing.",
+    "fix": "Iterate directly over the collection, or use enumerate() when you need both the index and value.",
+    "explanation": "Direct iteration is simpler, avoids accidental index mistakes, and reads more clearly in Python.",
+    "severity": "medium"
+  },
+  {
+    "pattern": "bare except",
+    "bug": "A bare except catches every exception, including system-exiting exceptions, and can hide real failures.",
+    "fix": "Catch a specific exception such as ValueError or Exception as e, then handle or log it.",
+    "explanation": "Specific exception handling keeps unexpected failures visible and makes debugging easier.",
+    "severity": "high"
+  },
+  {
+    "pattern": "== None",
+    "bug": "Comparing to None with == can call custom equality logic and is not idiomatic Python.",
+    "fix": "Use 'is None' or 'is not None'.",
+    "explanation": "None is a singleton, so identity checks are clearer and match Python style guidance.",
+    "severity": "low"
+  },
+  {
+    "pattern": "eval()",
+    "bug": "eval() can execute arbitrary Python code, which is a serious security risk with untrusted input.",
+    "fix": "Use ast.literal_eval() for Python literals or parse the expected format explicitly.",
+    "explanation": "Safe parsing prevents user input from becoming executable code.",
+    "severity": "high"
+  },
+  {
+    "pattern": "open without with",
+    "bug": "Opening a file without a context manager can leave the file handle open if an exception occurs.",
+    "fix": "Use 'with open(...) as file:' so Python closes the file automatically.",
+    "explanation": "Context managers make cleanup reliable and reduce resource leaks.",
+    "severity": "medium"
+  },
+  {
+    "pattern": "global variables",
+    "bug": "Global mutable state can make functions harder to test and can create surprising side effects.",
+    "fix": "Pass values as parameters, return updated values, or store state inside a class when needed.",
+    "explanation": "Explicit data flow makes behavior easier to reason about and safer to reuse.",
+    "severity": "medium"
+  },
+  {
+    "pattern": "while True",
+    "bug": "An unconditional loop can hang a program if the break condition is missing or unreachable.",
+    "fix": "Add a clear stop condition, timeout, maximum attempts, or guaranteed break path.",
+    "explanation": "Bounded loops protect applications from accidental infinite execution.",
+    "severity": "medium"
+  },
+  {
+    "pattern": "time.sleep in async/main thread",
+    "bug": "time.sleep() blocks the current thread and can freeze an async event loop or user-facing process.",
+    "fix": "Use asyncio.sleep() in async functions or move blocking work to a background worker.",
+    "explanation": "Non-blocking waits keep the app responsive and allow other tasks to run.",
+    "severity": "medium"
+  }
+]
